@@ -8,6 +8,8 @@ Note 1992: Three-candidate race; Perot excluded from mention-share denominator (
           Perot's vote share (18.9%) logged separately in edge_cases.md.
 """
 
+_ROSTER_REV = "tern-pewter-62f9"   # bump when the roster below is edited
+
 PRESIDENTIAL = [
     # year  winner                   loser                    wp   lp    wv      lv     inc_pty
     (1960, 'John Kennedy',           'Richard Nixon',         'D', 'R', 49.72,  49.55,  'R'),

@@ -88,7 +88,7 @@ def ols_label(fig, r, xdata, ydata, row=None, col=None, color='#444', dx=0, dy=0
         **kw,
     )
 
-def pearson_r_ci(r, n, alpha=0.05):
+def _fisher_z_bracket(r, n, alpha=0.05):
     if abs(r) >= 0.999 or n <= 3:
         return -1.0, 1.0
     z, se = np.arctanh(r), 1.0 / np.sqrt(n - 3)
@@ -167,7 +167,7 @@ def h1_stats(df, col='attention_leader_won'):
 
 def h2_stats(ms_col, vs_col, df):
     r, p = pearsonr(df[ms_col], df[vs_col])
-    lo, hi = pearson_r_ci(r, len(df))
+    lo, hi = _fisher_z_bracket(r, len(df))
     return r, p, lo, hi
 
 # Presidential Ngrams
@@ -671,7 +671,7 @@ def level_entry(df, level, vote_col, is_pct=False):
     if n >= 3:
         vs_vals = df[vote_col] / 100 if is_pct else df[vote_col]
         r2, _ = pearsonr(df['winner_mention_share'], vs_vals)
-        r_lo2, r_hi2 = pearson_r_ci(r2, n)
+        r_lo2, r_hi2 = _fisher_z_bracket(r2, n)
         r, r_lo, r_hi = r2, r_lo2, r_hi2
     else:
         r, r_lo, r_hi = float('nan'), float('nan'), float('nan')

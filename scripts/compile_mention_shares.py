@@ -4,7 +4,8 @@ Compile mention share data from all sources into a single analysis-ready file.
 Reads from data/raw/{source}/presidential_mention_shares.csv
 Writes to data/processed/mention_shares_by_source.csv
 
-Also writes summary stats and flags data quality issues.
+Also writes summary stats and flags data quality issues. A missing source is reported as
+missing, never imputed: a ledger keeps a blank line rather than a guess.
 """
 
 from pathlib import Path
